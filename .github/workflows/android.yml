@@ -17,6 +17,9 @@ jobs:
           distribution: temurin
           java-version: '17'
 
+      - name: Generate release keystore
+        run: keytool -genkey -v -keystore release.keystore -alias aras -keyalg RSA -keysize 2048 -validity 10000 -storepass android -keypass android -dname "CN=aras,O=aras,C=IR"
+
       - name: Install Android NDK & build-tools
         run: |
           SDKMANAGER=$(ls -d $ANDROID_HOME/cmdline-tools/*/bin/sdkmanager | tail -n 1)
