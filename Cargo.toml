@@ -1,0 +1,38 @@
+[package]
+name = "aras-demo"
+version = "0.1.0"
+edition = "2024"
+description = "ArasClient beta demo: iPhone-style Liquid Glass (liquid-rust) over a hand-drawn Persian UI. Fake data, no Xray core."
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+liquid-rust = "0.2.6"
+wgpu = "30.0.1"
+pollster = "1"
+image = { version = "0.25.10", default-features = false, features = ["png"] }
+cosmic-text = "0.14"
+tiny-skia = "0.11"
+winit = { version = "0.30.13", optional = true }
+
+[target.'cfg(target_os = "android")'.dependencies]
+winit = { version = "0.30.13", features = ["android-native-activity"] }
+android-activity = { version = "0.6", features = ["native-activity"] }
+
+[features]
+window = ["dep:winit"]
+
+[[bin]]
+name = "window"
+required-features = ["window"]
+
+[package.metadata.android]
+package = "dev.aras.demo"
+label = "Aras Demo"
+build_targets = ["aarch64-linux-android"]
+
+[package.metadata.android.sdk]
+min_sdk_version = 24
+target_sdk_version = 34
+compile_sdk_version = 34
