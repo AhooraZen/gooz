@@ -31,7 +31,7 @@ jobs:
           targets: aarch64-linux-android
 
       - name: Install cargo-apk
-        uses: taiki-e/install-action@cargo-apk
+        run: cargo install cargo-apk
 
       - name: Build APK
         run: cargo apk build --release --lib
